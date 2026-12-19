@@ -82,6 +82,8 @@ function updateSummaryCards() {
 }
 
 function updateTabCounts() {
+    if (!allCountEl || !expenseCountEl || !incomeCountEl) return;
+
     const transactions = getMonthData().transactions;
     const expenseCount = transactions.filter((tx) => tx.type === "expense").length;
     const incomeCount = transactions.filter((tx) => tx.type === "income").length;
@@ -302,13 +304,12 @@ resetBtn.addEventListener("click", () => {
     allData = {};
     activeFilter = "all";
     searchQuery = "";
-    searchInput.value = "";
-
-    tabButtons.forEach((b, i) => b.classList.toggle("active", i === 0));
-
-    checkIncomeModal();
-    renderAll();
-});
+    if (searchInput) {
+    searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value.trim();
+        renderTable();
+    });
+}
 
 checkIncomeModal();
 renderAll();
