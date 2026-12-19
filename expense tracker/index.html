@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Expense Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo-title">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1">
+                    </path>
+                    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+                    <circle cx="17.5" cy="14" r="0.5" fill="currentColor"></circle>
+                </svg>
+                <h2>Simple Expense Calculator</h2>
+            </div>
+            <select name="month" id="month-selector">
+                <option value="December 2026" selected>December 2026</option>
+                <option value="November 2026">November 2026</option>
+                <option value="October 2026">October 2026</option>
+                <option value="September 2026">September 2026</option>
+            </select>
+            <button id="reset-button">Reset Data</button>
+        </nav>
+    </header>
+    <main>
+        <div class="main-expense-cards">
+            <div class="income-card card">
+                <div class="card-header">
+                    <h4 class="details">Total Income</h4>
+                    <div class="icon-box income-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                            <polyline points="16 7 22 7 22 13"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="numbers">+50,000</h2>
+            </div>
+            <div class="expenses-card card">
+                <div class="card-header">
+                    <h4 class="details">Total Expenses</h4>
+                    <div class="icon-box expense-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class=" expense_number numbers">0</h2>
+            </div>
+            <div class="balance-card card">
+                <div class="card-header">
+                    <h4 class="details">Net Balance</h4>
+                    <div class="icon-box balance-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="numbers">30,000</h2>
+            </div>
+        </div>
+        <div class="transaction-cards">
+            <div class="add-new-transaction card">
+                <h4>Add New Transaction</h4>
+                <label for="name">Description / Name</label>
+                <input type="text" id="name" placeholder="e.g., Grocery shopping, Internet bill">
+                <label for="Amount">Amount</label>
+                <input type="number" name="Amount" id="Amount" placeholder="0.00" min="100" max="30000">
+                <p>Type</p>
+                <button id="expense-add-transaction-button">Expense</button>
+                <button id="income-add-transaction-button">Income</button>
+                <label for="category">Category</label>
+                <select name="" id="category">
+                    <option value="Food & Dining" selected>Food & Dining</option>
+                    <option value="Income">Income</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Dining">Dining</option>
+                    <option value="Transport">Transport</option>
+                </select>
+                <label for="date">Date</label>
+                <input type="date" name="date" id="date">
+                <button id="add-new-transaction-button">+ Add Transaction</button>
+            </div>
+            <div class="recent-transactions card">
+                <div class="header-recent-transaction-card">
+                    <h2>Recent Transactions</h2>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th class="amoount-col">Amount</th>
+                                <th class="action-col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div id="income-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h3>Welcome to Expense Calculator</h3>
+            <p>Enter your monthly income or salary to get started.</p>
+            <input type="number" id="initial-income-input" placeholder="e.g., 50000" min="1">
+            <button id="start-btn">Start Tracking</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
