@@ -291,10 +291,12 @@ tabButtons.forEach((btn, index) => {
     });
 });
 
-searchInput.addEventListener("input", () => {
-    searchQuery = searchInput.value.trim();
-    renderTable();
-});
+if (searchInput) {
+    searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value.trim();
+        renderTable();
+    });
+}
 
 resetBtn.addEventListener("click", () => {
     const confirmed = confirm("Are you sure you want to reset all saved data?");
@@ -304,12 +306,16 @@ resetBtn.addEventListener("click", () => {
     allData = {};
     activeFilter = "all";
     searchQuery = "";
-    if (searchInput) {
-    searchInput.addEventListener("input", () => {
-        searchQuery = searchInput.value.trim();
-        renderTable();
-    });
-}
+    if (searchInput) searchInput.value = "";
+
+    tabButtons.forEach((b, i) => b.classList.toggle("active", i === 0));
+
+    checkIncomeModal();
+    renderAll();
+});
+
+checkIncomeModal();
+renderAll();
 
 checkIncomeModal();
 renderAll();
