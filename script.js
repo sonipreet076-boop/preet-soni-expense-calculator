@@ -316,6 +316,3 @@ resetBtn.addEventListener("click", () => {
 
 checkIncomeModal();
 renderAll();
-
-checkIncomeModal();
-renderAll();
